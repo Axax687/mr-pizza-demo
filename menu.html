@@ -669,6 +669,23 @@ section{padding:44px 0}
   .card .bd p{font-size:11.5px}
 }
 
+/* ===== v8 LIGHT (default white) + DARK mode toggle ===== */
+body{background:#FFFFFF}
+.popularSec{background:#FFF6EA}
+.themeBtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+body.dark{background:#141414;color:#F2EDE6}
+body.dark section{background:#141414}
+body.dark .popularSec{background:#1D1A16;color:#F2EDE6}
+body.dark .secHead h2,body.dark .secRow h2,body.dark .popularSec h2{color:#fff}
+body.dark .secHead p,body.dark .card .bd p{color:#B9B0A2}
+body.dark .card{background:#211E1A;border-color:#37312A;color:#F2EDE6}
+body.dark .card .bd h4,body.dark .popItem h4{color:#fff}
+body.dark .chip{background:#26221E;color:#F2EDE6;border-color:#3A342C}
+body.dark .chip.on{background:var(--red);color:#fff}
+body.dark .rev,body.dark .feat,body.dark .branchCard,body.dark .panel,body.dark .sumCard,body.dark .formCard{background:#211E1A;border-color:#37312A;color:#F2EDE6}
+body.dark input,body.dark select,body.dark textarea{background:#2A2621;color:#fff;border-color:#453E34}
+body.dark .story,body.dark .reviews,body.dark .gallerySec{background:#181512}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -689,6 +706,7 @@ section{padding:44px 0}
   <div class="navLinks" id="navLinks"><a href="index.html">Home</a><a href="menu.html" class="on">Menu</a><a href="deals.html">Deals</a><a href="about.html">About Us</a><a href="branches.html">Branches</a><a href="track.html">Track Order</a></div>
   <div class="navBtns">
     <a class="callBtn" href="tel:+923005003494">📞 0300-5003494</a>
+    <button class="themeBtn" id="themeBtn" aria-label="Dark mode on/off">🌙</button>
     <button class="cartBtn" id="cartOpen">🛒 Cart <span class="cartCount" id="cartCount">0</span></button>
     <button class="burgerBtn" id="burgerBtn">☰</button>
   </div>
