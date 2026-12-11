@@ -616,6 +616,26 @@ img{max-width:100%}
   .grid{gap:14px}
 }
 
+/* ===== v6: compact footer + smaller banner ===== */
+footer{padding:44px 0 0}
+.footGrid{gap:34px}
+.footGrid h4{font-size:15px;margin-bottom:13px}
+.footGrid a,.footGrid p{font-size:13px;line-height:1.9}
+.footBot{font-size:12px;padding:16px 0;margin-top:30px}
+@media(max-width:840px){
+  .hero{height:440px;min-height:415px}
+  .hSlide .in{padding-top:48px}
+  .hSlide h1{font-size:40px}
+  .hSlide p{font-size:12.5px}
+  footer{padding:34px 0 0}
+  .footGrid{grid-template-columns:1fr 1fr;gap:24px 18px}
+  .footGrid>div:first-child{grid-column:1/-1}
+  .footGrid h4{font-size:13.5px;margin-bottom:9px}
+  .footGrid a,.footGrid p{font-size:12px;line-height:1.85}
+  .footBot{flex-direction:column;gap:5px;text-align:center;font-size:11px;padding:14px 0 18px}
+  .branchCard iframe{height:190px}
+}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
