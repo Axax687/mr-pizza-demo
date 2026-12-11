@@ -6,272 +6,397 @@
 <title>Mr. Pizza — Abbottabad's Family Pizzeria | Pizza, Burgers & More</title>
 <meta name="description" content="Mr. Pizza Abbottabad & Mansehra — fresh pizzas, burgers, rolls and Chinese. Free home delivery on orders over Rs. 999, delivered in 30–40 minutes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#17110C; --coal:#1E1710; --coal2:#2A2016;
+  --ink:#160F0A; --coal:#1E150E; --coal2:#2B1E12;
   --red:#D90429; --red2:#EF233C; --amber:#FFB703; --amber2:#FB8500;
   --cream:#FFF8EC; --cream2:#FFF1D6; --line:#F0DFC0;
   --mut:#7A6A55; --green:#1FA855;
-  --r:18px; --sh:0 14px 34px rgba(60,35,5,.16);
+  --r:18px; --sh:0 16px 38px rgba(60,35,5,.18);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
-.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em}
+.wrap{max-width:1220px;margin:0 auto;padding:0 18px}
+::selection{background:var(--amber);color:#3A2400}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#241A10}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--amber),var(--red));border-radius:99px}
+
+/* ---------- preloader ---------- */
+#preloader{position:fixed;inset:0;z-index:300;background:radial-gradient(700px 420px at 50% 40%,#3A1E08,#160F0A 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .55s,visibility .55s}
+#preloader.done{opacity:0;visibility:hidden}
+#preloader .pizza{font-size:76px;animation:spinBounce 1.1s ease-in-out infinite}
+@keyframes spinBounce{0%,100%{transform:rotate(-14deg) translateY(0)}50%{transform:rotate(14deg) translateY(-16px)}}
+#preloader .t{font-family:'Bebas Neue';color:#fff;font-size:42px;letter-spacing:.14em}
+#preloader .t span{color:var(--amber)}
+#preloader .bar{width:190px;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#preloader .bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--red2));animation:loadSlide 1s ease-in-out infinite}
+@keyframes loadSlide{0%{transform:translateX(-110%)}100%{transform:translateX(480%)}}
+
+/* ---------- reveal on scroll ---------- */
+.rv{opacity:0;transform:translateY(38px);transition:opacity .8s cubic-bezier(.2,.8,.3,1),transform .8s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-46px);transition:all .85s cubic-bezier(.2,.8,.3,1)}
+.rv-r{opacity:0;transform:translateX(46px);transition:all .85s cubic-bezier(.2,.8,.3,1)}
+.rv-l.in,.rv-r.in{opacity:1;transform:none}
 
 /* demo ribbon */
-.demoBar{background:linear-gradient(90deg,#0B3D2E,#145C43);color:#FBF6EA;text-align:center;font-size:12.5px;font-weight:600;padding:8px 14px;letter-spacing:.02em}
+.demoBar{background:linear-gradient(90deg,#0B3D2E,#145C43,#0B3D2E);background-size:200% 100%;animation:shineBg 5s linear infinite;color:#FBF6EA;text-align:center;font-size:12.5px;font-weight:600;padding:8px 14px}
 .demoBar b{color:#E8CF8F}
+@keyframes shineBg{to{background-position:200% 0}}
 
 /* top strip */
 .topStrip{background:var(--ink);color:#F5E7CE;font-size:12.5px}
 .topStrip .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .topStrip b{color:var(--amber)}
+.pulseDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2BE07A;margin-right:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,224,122,.55)}70%{box-shadow:0 0 0 9px rgba(43,224,122,0)}100%{box-shadow:0 0 0 0 rgba(43,224,122,0)}}
 
 /* header */
-header{position:sticky;top:0;z-index:80;background:rgba(23,17,12,.96);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.35)}
-.nav{display:flex;align-items:center;gap:22px;padding:12px 0}
+header{position:sticky;top:0;z-index:80;background:rgba(22,15,10,.96);backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.nav{display:flex;align-items:center;gap:22px;padding:11px 0}
 .logo{display:flex;align-items:center;gap:11px;color:#fff}
-.logoMark{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD166,#FB8500 60%,#D90429);display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 6px 16px rgba(217,4,41,.45);border:2px solid rgba(255,255,255,.25)}
-.logo .n{font-family:'Bebas Neue';font-size:30px;line-height:.9;letter-spacing:.06em;white-space:nowrap}
+.logoMark{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD166,#FB8500 60%,#D90429);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 18px rgba(217,4,41,.5);border:2px solid rgba(255,255,255,.25);animation:logoFloat 3.4s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+.logo .n{font-family:'Bebas Neue';font-size:31px;line-height:.9;letter-spacing:.06em;white-space:nowrap}
 .logo .n span{color:var(--amber)}
-.logo .s{font-size:10px;letter-spacing:.24em;color:#CBB894;text-transform:uppercase}
-.navLinks{display:flex;gap:24px;margin-left:auto}
+.logo .s{font-size:10px;letter-spacing:.24em;color:#CBB894;text-transform:uppercase;white-space:nowrap}
+.navLinks{display:flex;gap:25px;margin-left:auto}
 .navLinks a{color:#F5E7CE;font-weight:600;font-size:14.5px;position:relative;padding:4px 0}
-.navLinks a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--red2));transition:width .25s}
+.navLinks a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--red2));transition:width .28s}
+.navLinks a:hover{color:#fff}
 .navLinks a:hover::after{width:100%}
 .navBtns{display:flex;gap:10px;align-items:center}
-.callBtn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:99px}
-.cartBtn{position:relative;border:none;cursor:pointer;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-family:'Poppins';font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;box-shadow:0 8px 20px rgba(217,4,41,.45)}
-.cartCount{position:absolute;top:-7px;right:-5px;background:var(--amber);color:#3A2400;font-size:11px;font-weight:800;min-width:21px;height:21px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--ink)}
-.burgerBtn{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer}
+.callBtn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:99px;transition:all .25s}
+.callBtn:hover{background:rgba(255,183,3,.18);border-color:var(--amber)}
+.cartBtn{position:relative;border:none;cursor:pointer;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-family:'Poppins';font-weight:700;font-size:14px;padding:11px 19px;border-radius:99px;box-shadow:0 8px 22px rgba(217,4,41,.5);overflow:hidden}
+.cartBtn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:btnShine 2.8s ease-in-out infinite}
+@keyframes btnShine{0%,55%{left:-80%}85%,100%{left:135%}}
+.cartCount{position:absolute;top:-7px;right:-5px;background:var(--amber);color:#3A2400;font-size:11px;font-weight:800;min-width:21px;height:21px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--ink);z-index:2}
+.cartCount.bump{animation:bump .45s cubic-bezier(.2,2.2,.4,1)}
+@keyframes bump{40%{transform:scale(1.55)}}
+.burgerBtn{display:none;background:none;border:none;color:#fff;font-size:27px;cursor:pointer}
 
-/* hero slider */
-.hero{position:relative;background:radial-gradient(1100px 520px at 85% -10%,#5A1A08 0,transparent 60%),radial-gradient(800px 420px at -10% 110%,#4A2A05 0,transparent 55%),linear-gradient(160deg,#241A10,#17110C 70%);color:#fff;overflow:hidden}
-.hero::before{content:"🍕 🍔 🍟 🌯 🍗 🍕 🍔 🍟";position:absolute;inset:auto 0 -18px 0;font-size:54px;letter-spacing:38px;opacity:.07;white-space:nowrap;text-align:center}
-.slides{position:relative;min-height:560px}
-@media(max-width:820px){.slides{min-height:0}.logo .n{font-size:25px}}
-.slide{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:56px 0 84px;opacity:0;pointer-events:none;visibility:hidden;transform:translateX(40px);transition:opacity .65s ease,transform .65s ease,visibility 0s .65s}
-.slide.on{opacity:1;pointer-events:auto;visibility:visible;transform:none;position:relative;transition:opacity .65s ease,transform .65s ease}
-.slide .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,183,3,.14);border:1px solid rgba(255,183,3,.5);color:var(--amber);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:99px}
-.slide h1{font-family:'Bebas Neue';font-size:clamp(56px,8.5vw,104px);line-height:.95;margin:18px 0 6px;letter-spacing:.02em}
-.slide h1 .hl{background:linear-gradient(92deg,var(--amber),var(--amber2) 55%,var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.slide p{color:#E9DCC2;font-size:16.5px;line-height:1.7;max-width:520px}
-.slide .cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
-.btnRed{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-weight:700;padding:16px 30px;border-radius:99px;box-shadow:0 12px 28px rgba(217,4,41,.5);font-size:15.5px;display:inline-flex;gap:9px;align-items:center}
-.btnGhost{border:1.5px solid rgba(255,255,255,.35);color:#fff;font-weight:600;padding:15px 28px;border-radius:99px;font-size:15.5px}
-.slide .stats{display:flex;gap:34px;margin-top:36px}
-.slide .stats b{font-family:'Bebas Neue';font-size:34px;color:var(--amber);display:block;line-height:1}
-.slide .stats span{font-size:12px;color:#CBB894;letter-spacing:.08em;text-transform:uppercase}
+/* ---------- HERO ---------- */
+.hero{position:relative;color:#fff;overflow:hidden;background:#160F0A}
+.heroBg{position:absolute;inset:0}
+.heroBg .bg{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;transform:scale(1.02)}
+.heroBg .bg.on{opacity:.5;animation:kenburns 7s ease forwards}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.heroBg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,11,6,.96) 30%,rgba(18,11,6,.72) 58%,rgba(18,11,6,.35)),linear-gradient(0deg,rgba(18,11,6,.95),transparent 34%)}
+.floatFood{position:absolute;z-index:2;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5));animation:floatY 5s ease-in-out infinite;pointer-events:none}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-22px) rotate(6deg)}}
+.slides{position:relative;z-index:3;min-height:600px}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:34px;padding:58px 0 96px;opacity:0;pointer-events:none;visibility:hidden;transform:translateX(50px);transition:opacity .7s ease,transform .7s ease,visibility 0s .7s}
+.slide.on{opacity:1;pointer-events:auto;visibility:visible;transform:none;position:relative;transition:opacity .7s ease,transform .7s ease}
+.slide .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,183,3,.15);border:1px solid rgba(255,183,3,.55);color:var(--amber);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:8px 17px;border-radius:99px}
+.slide.on .tag{animation:fadeUp .7s .1s both}
+.slide h1{font-family:'Bebas Neue';font-size:clamp(60px,8.6vw,112px);line-height:.94;margin:18px 0 8px;letter-spacing:.02em;text-shadow:0 10px 34px rgba(0,0,0,.55)}
+.slide.on h1{animation:fadeUp .75s .22s both}
+.slide h1 .hl{background:linear-gradient(92deg,var(--amber),var(--amber2) 45%,var(--red2) 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineBg 3.6s linear infinite}
+.slide p{color:#F0E2C6;font-size:16.5px;line-height:1.75;max-width:530px}
+.slide.on p{animation:fadeUp .75s .36s both}
+.slide .cta{display:flex;gap:14px;margin-top:29px;flex-wrap:wrap}
+.slide.on .cta{animation:fadeUp .75s .5s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.btnRed{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-weight:700;padding:16px 32px;border-radius:99px;box-shadow:0 14px 32px rgba(217,4,41,.55);font-size:15.5px;display:inline-flex;gap:9px;align-items:center;transition:transform .2s}
+.btnRed:hover{transform:translateY(-3px) scale(1.02)}
+.btnRed::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:btnShine 2.8s ease-in-out infinite}
+.btnGhost{border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:600;padding:15px 29px;border-radius:99px;font-size:15.5px;transition:all .25s;background:rgba(0,0,0,.25)}
+.btnGhost:hover{background:rgba(255,183,3,.2);border-color:var(--amber);transform:translateY(-3px)}
+.slide .stats{display:flex;gap:38px;margin-top:38px}
+.slide.on .stats{animation:fadeUp .75s .64s both}
+.slide .stats b{font-family:'Bebas Neue';font-size:38px;color:var(--amber);display:block;line-height:1}
+.slide .stats span{font-size:11.5px;color:#D8C49A;letter-spacing:.1em;text-transform:uppercase}
 .slideImg{position:relative;display:flex;justify-content:center}
-.slideImg .ring{width:min(440px,86vw);aspect-ratio:1;border-radius:50%;padding:12px;background:conic-gradient(from 210deg,var(--amber),var(--red2),var(--amber2),var(--amber));box-shadow:0 34px 70px rgba(0,0,0,.55);animation:spinSlow 26s linear infinite}
-.slideImg .ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:8px solid #241A10;animation:spinSlowR 26s linear infinite}
+.slide.on .slideImg{animation:zoomIn .9s .25s both}
+@keyframes zoomIn{from{opacity:0;transform:scale(.82) rotate(-5deg)}to{opacity:1;transform:none}}
+.slideImg .ring{width:min(452px,86vw);aspect-ratio:1;border-radius:50%;padding:12px;background:conic-gradient(from 210deg,var(--amber),var(--red2),var(--amber2),var(--amber));box-shadow:0 38px 80px rgba(0,0,0,.65),0 0 90px rgba(251,133,0,.35);animation:spinSlow 24s linear infinite}
+.slideImg .ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:8px solid #1E150E;animation:spinSlowR 24s linear infinite;background:#2B1E12}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 @keyframes spinSlowR{to{transform:rotate(-360deg)}}
-.priceBadge{position:absolute;bottom:26px;left:6%;background:#fff;color:var(--ink);border-radius:16px;padding:12px 18px;box-shadow:var(--sh);transform:rotate(-4deg)}
+.priceBadge{position:absolute;bottom:24px;left:4%;background:#fff;color:var(--ink);border-radius:16px;padding:12px 19px;box-shadow:var(--sh);animation:badgeFloat 3.6s ease-in-out infinite}
+@keyframes badgeFloat{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-10px)}}
 .priceBadge small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
-.priceBadge b{font-family:'Bebas Neue';font-size:30px;line-height:1}
-.offBadge{position:absolute;top:22px;right:4%;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3A2400;font-family:'Bebas Neue';font-size:21px;padding:14px 16px;border-radius:50%;width:88px;height:88px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;transform:rotate(10deg);box-shadow:0 14px 30px rgba(251,133,0,.5)}
-.dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5}
-.dots button{width:11px;height:11px;border-radius:99px;border:none;background:rgba(255,255,255,.35);cursor:pointer;transition:all .3s;padding:0}
-.dots button.on{width:34px;background:linear-gradient(90deg,var(--amber),var(--red2))}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-size:19px;cursor:pointer}
+.priceBadge b{font-family:'Bebas Neue';font-size:31px;line-height:1}
+.offBadge{position:absolute;top:16px;right:2%;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3A2400;font-family:'Bebas Neue';font-size:21px;padding:14px;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;box-shadow:0 16px 34px rgba(251,133,0,.55);animation:badgeFloat2 3.2s ease-in-out infinite}
+@keyframes badgeFloat2{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(10deg) translateY(-12px)}}
+.dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:6}
+.dots button{width:11px;height:11px;border-radius:99px;border:none;background:rgba(255,255,255,.4);cursor:pointer;transition:all .3s;padding:0}
+.dots button.on{width:36px;background:linear-gradient(90deg,var(--amber),var(--red2))}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer;transition:all .25s}
+.arrow:hover{background:var(--red);transform:translateY(-50%) scale(1.1)}
 .arrow.prev{left:16px}.arrow.next{right:16px}
+.progress{position:absolute;bottom:0;left:0;height:4px;background:linear-gradient(90deg,var(--amber),var(--red2));z-index:6;width:0}
 
 /* marquee */
-.marquee{background:linear-gradient(90deg,var(--red),var(--amber2));color:#fff;overflow:hidden;padding:13px 0;font-family:'Bebas Neue';font-size:21px;letter-spacing:.1em}
-.marquee .track{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:mq 24s linear infinite}
+.marquee{background:linear-gradient(90deg,var(--red),var(--amber2),var(--red));background-size:200% 100%;animation:shineBg 7s linear infinite;color:#fff;overflow:hidden;padding:13px 0;font-family:'Bebas Neue';font-size:22px;letter-spacing:.1em;box-shadow:0 10px 26px rgba(217,4,41,.35)}
+.marquee .track{display:flex;gap:58px;white-space:nowrap;width:max-content;animation:mq 23s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* sections */
-section{padding:74px 0}
-.secHead{text-align:center;max-width:680px;margin:0 auto 42px}
-.secHead .kick{color:var(--red);font-weight:800;letter-spacing:.22em;font-size:12.5px;text-transform:uppercase}
-.secHead h2{font-family:'Bebas Neue';font-size:clamp(40px,5.5vw,58px);line-height:1;margin:8px 0}
-.secHead h2 span{color:var(--red)}
-.secHead p{color:var(--mut);line-height:1.7;font-size:15.5px}
+section{padding:78px 0;position:relative}
+.secHead{text-align:center;max-width:700px;margin:0 auto 44px}
+.secHead .kick{color:var(--red);font-weight:800;letter-spacing:.24em;font-size:12.5px;text-transform:uppercase}
+.secHead h2{font-family:'Bebas Neue';font-size:clamp(42px,5.6vw,62px);line-height:1;margin:9px 0}
+.secHead h2 span{background:linear-gradient(92deg,var(--amber2),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.secHead p{color:var(--mut);line-height:1.75;font-size:15.5px}
 
 /* categories */
 .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 10px;text-align:center;cursor:pointer;transition:all .25s;box-shadow:0 4px 14px rgba(60,35,5,.05)}
-.cat:hover{transform:translateY(-5px);box-shadow:var(--sh)}
-.cat .ic{font-size:40px}
-.cat b{display:block;margin-top:9px;font-size:14.5px}
-.cat span{font-size:12px;color:var(--mut)}
+.cat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 10px;text-align:center;cursor:pointer;transition:all .3s;box-shadow:0 5px 16px rgba(60,35,5,.06);position:relative;overflow:hidden}
+.cat::before{content:"";position:absolute;inset:auto -30% -70% -30%;height:80%;background:radial-gradient(closest-side,rgba(255,183,3,.4),transparent);opacity:0;transition:opacity .3s}
+.cat:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:var(--sh)}
+.cat:hover::before{opacity:1}
+.cat .ic{font-size:42px;display:block;transition:transform .3s}
+.cat:hover .ic{transform:scale(1.22) rotate(-8deg)}
+.cat b{display:block;margin-top:10px;font-size:14.5px;position:relative}
+.cat span{font-size:12px;color:var(--mut);position:relative}
 .cat.on{background:linear-gradient(150deg,var(--coal2),var(--ink));color:#fff;border-color:var(--ink)}
 .cat.on span{color:var(--amber)}
 
 /* menu */
-.menuSec{background:linear-gradient(180deg,var(--cream),#fff 30%,#fff 75%,var(--cream))}
-.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
-.pill{border:1.5px solid var(--line);background:#fff;font-family:'Poppins';font-weight:600;font-size:14px;padding:11px 22px;border-radius:99px;cursor:pointer;transition:all .2s;color:var(--ink)}
-.pill.on{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;border-color:var(--red);box-shadow:0 10px 22px rgba(217,4,41,.35)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px rgba(60,35,5,.06);transition:all .28s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-7px);box-shadow:var(--sh)}
-.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .ph img{transform:scale(1.09)}
-.card .badge{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3A2400;font-size:11px;font-weight:800;letter-spacing:.06em;padding:6px 12px;border-radius:99px;text-transform:uppercase}
-.card .rate{position:absolute;bottom:12px;left:12px;background:rgba(23,17,12,.85);color:#FFD166;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}
+.menuSec{background:linear-gradient(180deg,var(--cream),#fff 26%,#fff 76%,var(--cream))}
+.menuTools{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.searchBox{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:12px 20px;min-width:min(360px,88vw);box-shadow:0 6px 18px rgba(60,35,5,.06)}
+.searchBox input{border:none;outline:none;font-family:'Poppins';font-size:14.5px;width:100%;background:none;color:var(--ink)}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
+.pill{border:1.5px solid var(--line);background:#fff;font-family:'Poppins';font-weight:600;font-size:14px;padding:11px 23px;border-radius:99px;cursor:pointer;transition:all .22s;color:var(--ink)}
+.pill:hover{transform:translateY(-2px);border-color:var(--amber2)}
+.pill.on{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;border-color:var(--red);box-shadow:0 11px 24px rgba(217,4,41,.4)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:23px}
+.card{background:#fff;border:1px solid var(--line);border-radius:23px;overflow:hidden;box-shadow:0 7px 22px rgba(60,35,5,.07);transition:transform .32s,box-shadow .32s;display:flex;flex-direction:column;animation:cardIn .55s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-9px);box-shadow:0 24px 44px rgba(60,35,5,.2)}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2B1E12}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.card:hover .ph img{transform:scale(1.13) rotate(1.5deg)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,15,10,.42),transparent 45%);opacity:0;transition:opacity .35s}
+.card:hover .ph::after{opacity:1}
+.card .badge{position:absolute;top:12px;left:12px;z-index:2;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3A2400;font-size:11px;font-weight:800;letter-spacing:.06em;padding:6px 12px;border-radius:99px;text-transform:uppercase;box-shadow:0 6px 14px rgba(251,133,0,.45)}
+.card .rate{position:absolute;bottom:12px;left:12px;z-index:2;background:rgba(22,15,10,.87);color:#FFD166;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}
 .card .bd{padding:17px 18px 19px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:16.5px;font-weight:700}
-.card p{color:var(--mut);font-size:13px;line-height:1.6;margin:7px 0 15px;flex:1}
+.card p{color:var(--mut);font-size:13px;line-height:1.62;margin:7px 0 15px;flex:1}
 .card .ft{display:flex;align-items:center;justify-content:space-between}
-.card .pr{font-family:'Bebas Neue';font-size:27px;color:var(--red)}
+.card .pr{font-family:'Bebas Neue';font-size:28px;color:var(--red)}
 .card .pr small{font-size:14px;color:var(--mut)}
-.addBtn{border:none;cursor:pointer;background:linear-gradient(135deg,var(--coal2),var(--ink));color:#fff;font-family:'Poppins';font-weight:700;font-size:13.5px;padding:11px 19px;border-radius:99px;transition:all .2s}
-.addBtn:hover{background:linear-gradient(135deg,var(--red2),var(--red))}
+.addBtn{border:none;cursor:pointer;background:linear-gradient(135deg,var(--coal2),var(--ink));color:#fff;font-family:'Poppins';font-weight:700;font-size:13.5px;padding:11px 20px;border-radius:99px;transition:all .22s}
+.addBtn:hover{background:linear-gradient(135deg,var(--red2),var(--red));transform:scale(1.06)}
+.addBtn:active{transform:scale(.94)}
 .addBtn.added{background:var(--green)}
+.noResult{grid-column:1/-1;text-align:center;color:var(--mut);padding:50px 10px;font-size:15.5px;line-height:1.9}
 
-/* deals */
-.deals{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px}
-.deal{position:relative;border-radius:24px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:var(--sh)}
-.deal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.deal::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 30%,rgba(15,9,4,.92))}
-.deal .in{position:relative;z-index:2;padding:26px}
-.deal .off{background:var(--red);font-weight:800;font-size:12px;letter-spacing:.1em;padding:6px 13px;border-radius:99px;text-transform:uppercase}
-.deal h3{font-family:'Bebas Neue';font-size:40px;line-height:1;margin:12px 0 6px}
-.deal p{color:#F0DFC0;font-size:13.5px;line-height:1.6}
-.deal .pr{font-family:'Bebas Neue';font-size:32px;color:var(--amber);margin-top:10px}
-.deal .pr s{color:#CBB894;font-size:20px;margin-right:8px}
+/* deals slider */
+.dealWrap{position:relative;overflow:hidden;border-radius:28px;box-shadow:var(--sh)}
+.dealTrack{display:flex;transition:transform .75s cubic-bezier(.2,.85,.3,1)}
+.dealSlide{min-width:100%;position:relative;min-height:420px;color:#fff;display:flex;align-items:flex-end}
+.dealSlide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dealSlide::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(16,9,4,.94) 26%,rgba(16,9,4,.45) 62%,transparent)}
+.dealSlide .in{position:relative;z-index:2;padding:48px;max-width:620px}
+.dealSlide .off{background:linear-gradient(135deg,var(--red2),var(--red));font-weight:800;font-size:12.5px;letter-spacing:.12em;padding:8px 16px;border-radius:99px;text-transform:uppercase;box-shadow:0 10px 22px rgba(217,4,41,.5)}
+.dealSlide h3{font-family:'Bebas Neue';font-size:clamp(46px,6vw,72px);line-height:.98;margin:16px 0 8px}
+.dealSlide h3 span{color:var(--amber)}
+.dealSlide p{color:#F0DFC0;font-size:15.5px;line-height:1.75}
+.dealSlide .pr{font-family:'Bebas Neue';font-size:44px;color:var(--amber);margin:16px 0 22px}
+.dealSlide .pr s{color:#CBB894;font-size:25px;margin-right:12px}
+.dealDots{display:flex;gap:9px;justify-content:center;margin-top:20px}
+.dealDots button{width:11px;height:11px;border-radius:99px;border:none;background:#E4D2AC;cursor:pointer;transition:all .3s;padding:0}
+.dealDots button.on{width:36px;background:linear-gradient(90deg,var(--amber),var(--red2))}
+
+/* gallery marquee */
+.gallerySec{padding:0 0 78px}
+.galTrack{display:flex;gap:18px;width:max-content;animation:mq 38s linear infinite;padding:6px 0}
+.galTrack:hover{animation-play-state:paused}
+.galTrack img{width:270px;height:200px;object-fit:cover;border-radius:20px;box-shadow:0 14px 30px rgba(60,35,5,.22);transition:transform .35s}
+.galTrack img:hover{transform:scale(1.05) rotate(-1.5deg)}
+.galMask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 
 /* story */
-.story{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
-.story img.main{border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.5);aspect-ratio:4/3.4;object-fit:cover;width:100%}
-.story .kick{color:var(--amber);font-weight:800;letter-spacing:.22em;font-size:12.5px;text-transform:uppercase}
-.story h2{font-family:'Bebas Neue';font-size:clamp(42px,5.5vw,62px);line-height:1;margin:10px 0 16px}
+.story{background:radial-gradient(800px 420px at 95% 0,#4A2408,transparent 55%),var(--ink);color:#fff;overflow:hidden}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.story .imgBox{position:relative}
+.story img.main{border-radius:28px;box-shadow:0 34px 66px rgba(0,0,0,.55);aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.story .expBadge{position:absolute;bottom:-22px;right:22px;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3A2400;border-radius:20px;padding:16px 22px;text-align:center;box-shadow:0 18px 36px rgba(251,133,0,.5);animation:badgeFloat 3.8s ease-in-out infinite}
+.story .expBadge b{font-family:'Bebas Neue';font-size:36px;display:block;line-height:1}
+.story .expBadge span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.story .kick{color:var(--amber);font-weight:800;letter-spacing:.24em;font-size:12.5px;text-transform:uppercase}
+.story h2{font-family:'Bebas Neue';font-size:clamp(44px,5.6vw,66px);line-height:1;margin:11px 0 16px}
 .story h2 span{color:var(--amber)}
-.story p{color:#E9DCC2;line-height:1.8;font-size:15.5px}
-.feats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
-.feat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px}
-.feat .ic{font-size:27px}
+.story p{color:#E9DCC2;line-height:1.85;font-size:15.5px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.feat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:17px;padding:19px;transition:all .3s}
+.feat:hover{background:rgba(255,183,3,.1);border-color:rgba(255,183,3,.5);transform:translateY(-4px)}
+.feat .ic{font-size:28px}
 .feat b{display:block;margin:8px 0 4px;font-size:15px}
 .feat span{color:#CBB894;font-size:13px;line-height:1.55}
 
-/* branches + maps */
-.branches{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.branch{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
-.branch iframe{width:100%;height:300px;border:0;display:block}
-.branch .bd{padding:24px 26px 28px}
+/* branches */
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:27px}
+.branch{background:#fff;border:1px solid var(--line);border-radius:25px;overflow:hidden;box-shadow:var(--sh);transition:transform .32s}
+.branch:hover{transform:translateY(-6px)}
+.branch iframe{width:100%;height:305px;border:0;display:block}
+.branch .bd{padding:25px 27px 29px}
 .branch .city{display:inline-block;background:var(--cream2);color:var(--amber2);font-weight:800;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 13px;border-radius:99px}
-.branch h3{font-family:'Bebas Neue';font-size:34px;margin:10px 0 4px}
+.branch h3{font-family:'Bebas Neue';font-size:36px;margin:11px 0 4px}
 .branch .addr{color:var(--mut);font-size:14.5px;line-height:1.65}
 .branch .rows{margin:16px 0;display:grid;gap:9px;font-size:14.5px;font-weight:600}
 .branch .btns{display:flex;gap:11px;flex-wrap:wrap}
-.btnDir{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-weight:700;padding:13px 22px;border-radius:99px;font-size:14px}
-.btnWa{background:var(--green);color:#fff;font-weight:700;padding:13px 22px;border-radius:99px;font-size:14px}
-.btnCall{border:1.5px solid var(--line);font-weight:700;padding:12px 22px;border-radius:99px;font-size:14px}
+.btnDir{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-weight:700;padding:13px 22px;border-radius:99px;font-size:14px;transition:transform .2s}
+.btnDir:hover{transform:translateY(-2px)}
+.btnWa{background:var(--green);color:#fff;font-weight:700;padding:13px 22px;border-radius:99px;font-size:14px;transition:transform .2s}
+.btnWa:hover{transform:translateY(-2px)}
+.btnCall{border:1.5px solid var(--line);font-weight:700;padding:12px 22px;border-radius:99px;font-size:14px;transition:all .2s}
+.btnCall:hover{border-color:var(--amber2);background:var(--cream2)}
 
 /* reviews */
 .reviews{background:linear-gradient(180deg,var(--cream),var(--cream2))}
-.revGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.rev{background:#fff;border-radius:22px;padding:28px;box-shadow:0 8px 24px rgba(60,35,5,.08);border:1px solid var(--line)}
+.revGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.rev{background:#fff;border-radius:23px;padding:29px;box-shadow:0 9px 26px rgba(60,35,5,.09);border:1px solid var(--line);transition:all .32s;position:relative}
+.rev:hover{transform:translateY(-7px) rotate(-.6deg);box-shadow:var(--sh)}
+.rev::before{content:"“";position:absolute;top:6px;right:22px;font-family:'Bebas Neue';font-size:84px;color:var(--cream2);line-height:1}
 .rev .stars{color:var(--amber2);letter-spacing:3px;font-size:17px}
-.rev p{color:#4E4232;line-height:1.75;font-size:14.5px;margin:13px 0 18px}
+.rev p{color:#4E4232;line-height:1.78;font-size:14.5px;margin:13px 0 19px;position:relative}
 .rev .who{display:flex;align-items:center;gap:12px}
-.rev .ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--red2),var(--amber2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rev .ava{width:47px;height:47px;border-radius:50%;background:linear-gradient(135deg,var(--red2),var(--amber2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
 .rev .who b{display:block;font-size:14.5px}
 .rev .who span{font-size:12.5px;color:var(--mut)}
 
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}
+.faqItem{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 16px rgba(60,35,5,.05)}
+.faqQ{width:100%;text-align:left;background:none;border:none;font-family:'Poppins';font-weight:700;font-size:15.5px;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--ink)}
+.faqQ .pl{color:var(--red);font-size:22px;transition:transform .3s;flex:none}
+.faqItem.open .faqQ .pl{transform:rotate(45deg)}
+.faqA{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faqA p{padding:0 24px 21px;color:var(--mut);line-height:1.8;font-size:14.5px}
+
 /* order banner */
-.orderBanner{background:radial-gradient(700px 300px at 90% 0,#7A2A05,transparent 60%),linear-gradient(135deg,#2A1408,var(--ink));border-radius:28px;color:#fff;padding:52px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;box-shadow:var(--sh)}
-.orderBanner h2{font-family:'Bebas Neue';font-size:clamp(40px,5vw,60px);line-height:1}
+.orderBanner{background:radial-gradient(720px 320px at 92% 0,#8A3405,transparent 60%),linear-gradient(135deg,#2A1408,var(--ink));border-radius:30px;color:#fff;padding:54px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;box-shadow:var(--sh);position:relative;overflow:hidden}
+.orderBanner::before{content:"🍕";position:absolute;right:-26px;bottom:-44px;font-size:190px;opacity:.1;transform:rotate(-18deg)}
+.orderBanner h2{font-family:'Bebas Neue';font-size:clamp(42px,5.2vw,64px);line-height:1}
 .orderBanner h2 span{color:var(--amber)}
-.orderBanner p{color:#E9DCC2;line-height:1.75;margin-top:12px;font-size:15.5px}
-.orderBanner .nums{display:grid;gap:12px}
-.orderBanner .num{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px 20px}
-.orderBanner .num small{color:var(--amber);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.orderBanner p{color:#E9DCC2;line-height:1.8;margin-top:13px;font-size:15.5px}
+.orderBanner .nums{display:grid;gap:13px;position:relative;z-index:2}
+.orderBanner .num{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:17px;padding:17px 21px;transition:all .3s}
+.orderBanner .num:hover{background:rgba(255,183,3,.13);border-color:rgba(255,183,3,.55);transform:translateX(5px)}
+.orderBanner .num small{color:var(--amber);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:11px}
 .orderBanner .num b{display:block;font-size:21px;margin-top:3px}
 
 /* footer */
-footer{background:#120D08;color:#CBB894;padding:64px 0 0}
-.footGrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:46px}
-footer h4{color:#fff;font-family:'Bebas Neue';font-size:23px;letter-spacing:.06em;margin-bottom:16px}
-footer a,footer p{display:block;font-size:14px;line-height:2;color:#CBB894}
-footer a:hover{color:var(--amber)}
-.footBot{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer{background:#100B06;color:#CBB894;padding:66px 0 0}
+.footGrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:42px;padding-bottom:48px}
+footer h4{color:#fff;font-family:'Bebas Neue';font-size:24px;letter-spacing:.06em;margin-bottom:17px}
+footer a,footer p{display:block;font-size:14px;line-height:2.05;color:#CBB894;transition:all .2s}
+footer a:hover{color:var(--amber);transform:translateX(4px)}
+.footBot{border-top:1px solid rgba(255,255,255,.1);padding:21px 0;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .footBot b{color:#E8CF8F}
 
-/* floating */
-.floatBtns{position:fixed;right:18px;bottom:18px;z-index:90;display:grid;gap:11px}
-.floatBtns a{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.35)}
-.fWa{background:#25D366}.fCall{background:linear-gradient(135deg,var(--red2),var(--red))}
+/* floating + mobile bar */
+.floatBtns{position:fixed;right:18px;bottom:20px;z-index:90;display:grid;gap:11px}
+.floatBtns a{width:59px;height:59px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;color:#fff;box-shadow:0 13px 30px rgba(0,0,0,.38);transition:transform .25s}
+.floatBtns a:hover{transform:scale(1.12) rotate(-6deg)}
+.fWa{background:#25D366;animation:waPulse 2.2s infinite}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.fCall{background:linear-gradient(135deg,var(--red2),var(--red))}
+.mobileBar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:92;background:rgba(22,15,10,.97);border:1px solid rgba(255,183,3,.35);border-radius:22px;padding:9px;grid-template-columns:repeat(4,1fr);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.mobileBar a,.mobileBar button{background:none;border:none;color:#F5E7CE;font-family:'Poppins';font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;cursor:pointer;position:relative}
+.mobileBar .ic{font-size:21px}
+.mobileBar .mbCart{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;border-radius:15px}
+.mobileBar .mbCount{position:absolute;top:0;right:16%;background:var(--amber);color:#3A2400;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:flex;align-items:center;justify-content:center}
 
 /* cart drawer */
-.overlay{position:fixed;inset:0;background:rgba(15,9,4,.6);z-index:95;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay{position:fixed;inset:0;background:rgba(15,9,4,.62);backdrop-filter:blur(3px);z-index:95;opacity:0;pointer-events:none;transition:opacity .3s}
 .overlay.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:#fff;z-index:96;transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.3)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(425px,95vw);background:#fff;z-index:96;transform:translateX(106%);transition:transform .42s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;box-shadow:-22px 0 54px rgba(0,0,0,.32)}
 .drawer.on{transform:none}
-.drawer .hd{background:var(--ink);color:#fff;padding:20px 22px;display:flex;align-items:center;justify-content:space-between}
-.drawer .hd b{font-family:'Bebas Neue';font-size:27px;letter-spacing:.05em}
-.drawer .hd button{background:rgba(255,255,255,.12);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
-.freeBar{padding:16px 22px 4px}
+.drawer .hd{background:linear-gradient(135deg,var(--coal2),var(--ink));color:#fff;padding:21px 23px;display:flex;align-items:center;justify-content:space-between}
+.drawer .hd b{font-family:'Bebas Neue';font-size:28px;letter-spacing:.05em}
+.drawer .hd button{background:rgba(255,255,255,.13);border:none;color:#fff;width:37px;height:37px;border-radius:50%;font-size:16px;cursor:pointer;transition:all .25s}
+.drawer .hd button:hover{background:var(--red);transform:rotate(90deg)}
+.freeBar{padding:17px 23px 4px}
 .freeBar .t{font-size:13px;font-weight:600}
-.freeBar .track{height:9px;background:#F3E5C8;border-radius:99px;overflow:hidden;margin-top:8px}
-.freeBar .fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--green));border-radius:99px;transition:width .4s}
-.cartItems{flex:1;overflow-y:auto;padding:16px 22px;display:grid;gap:14px;align-content:start}
-.ci{display:flex;gap:13px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:11px}
-.ci img{width:58px;height:58px;border-radius:12px;object-fit:cover}
+.freeBar .track{height:10px;background:#F3E5C8;border-radius:99px;overflow:hidden;margin-top:9px}
+.freeBar .fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--green));border-radius:99px;transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.cartItems{flex:1;overflow-y:auto;padding:17px 23px;display:grid;gap:14px;align-content:start}
+.ci{display:flex;gap:13px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:17px;padding:11px;animation:cardIn .4s both}
+.ci img{width:59px;height:59px;border-radius:13px;object-fit:cover}
 .ci .inf{flex:1;min-width:0}
 .ci b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ci .p{color:var(--red);font-weight:700;font-size:13.5px}
 .qty{display:flex;align-items:center;gap:9px}
-.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font-size:15px}
-.cartEmpty{text-align:center;color:var(--mut);padding:44px 10px;line-height:1.8}
-.drawer .ft{border-top:1px solid var(--line);padding:19px 22px 24px}
+.qty button{width:29px;height:29px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font-size:15px;transition:all .2s}
+.qty button:hover{background:var(--amber);border-color:var(--amber)}
+.cartEmpty{text-align:center;color:var(--mut);padding:46px 10px;line-height:1.85}
+.drawer .ft{border-top:1px solid var(--line);padding:20px 23px 25px}
 .drawer .row{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:8px;color:#4E4232}
-.drawer .row.total{font-size:18px;font-weight:800;color:var(--ink)}
-.checkoutBtn{display:block;text-align:center;background:linear-gradient(135deg,#25D366,#1FA855);color:#fff;font-weight:800;font-size:16px;padding:17px;border-radius:99px;margin-top:14px;box-shadow:0 12px 26px rgba(31,168,85,.4)}
-.drawer .note{font-size:12px;color:var(--mut);text-align:center;margin-top:11px;line-height:1.6}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:#FFF3D6;font-weight:600;font-size:14px;padding:14px 24px;border-radius:99px;z-index:120;transition:transform .4s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 16px 36px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+.drawer .row.total{font-size:19px;font-weight:800;color:var(--ink)}
+.checkoutBtn{position:relative;overflow:hidden;display:block;text-align:center;background:linear-gradient(135deg,#25D366,#1FA855);color:#fff;font-weight:800;font-size:16px;padding:17px;border-radius:99px;margin-top:15px;box-shadow:0 13px 28px rgba(31,168,85,.42)}
+.checkoutBtn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:btnShine 2.8s ease-in-out infinite}
+.drawer .note{font-size:12px;color:var(--mut);text-align:center;margin-top:12px;line-height:1.65}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,95px);background:var(--ink);color:#FFF3D6;font-weight:600;font-size:14px;padding:15px 26px;border-radius:99px;z-index:120;transition:transform .42s cubic-bezier(.2,1.4,.3,1.1);box-shadow:0 17px 38px rgba(0,0,0,.42);max-width:92vw;text-align:center;border:1px solid rgba(255,183,3,.4)}
 .toast.on{transform:translate(-50%,0)}
+.flyDot{position:fixed;z-index:130;width:52px;height:52px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 12px 26px rgba(0,0,0,.4);transition:all .85s cubic-bezier(.3,-0.1,.3,1)}
 
 @media(max-width:1020px){
   .grid{grid-template-columns:repeat(3,1fr)}
   .cats{grid-template-columns:repeat(3,1fr)}
-  .deals{grid-template-columns:1fr 1fr}
   .footGrid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:820px){
-  .navLinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:18px 22px;gap:16px}
-  .navLinks.open{display:flex}
+@media(max-width:840px){
+  .navLinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:19px 23px;gap:17px;border-top:1px solid rgba(255,183,3,.25)}
+  .navLinks.open{display:flex;animation:fadeUp .35s both}
   .burgerBtn{display:block}
   .callBtn{display:none}
-  .slide{grid-template-columns:1fr;text-align:center;padding:44px 0 92px}
+  .slides{min-height:0}
+  .slide{grid-template-columns:1fr;text-align:center;padding:42px 0 96px}
   .slide p{margin:0 auto}
+  .slide h1{font-size:clamp(50px,14.5vw,74px)}
+  .slide .stats{gap:24px}
+  .slide .stats b{font-size:30px}
   .slide .cta,.slide .stats{justify-content:center}
   .slideImg{order:-1}
-  .slideImg .ring{width:min(300px,74vw)}
-  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .slideImg .ring{width:min(302px,75vw)}
+  .floatFood{display:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:15px}
   .story .wrap,.branches,.orderBanner{grid-template-columns:1fr}
   .revGrid{grid-template-columns:1fr}
-  .deals{grid-template-columns:1fr}
   .arrow{display:none}
-  section{padding:54px 0}
-  .orderBanner{padding:36px 26px}
+  section{padding:56px 0}
+  .orderBanner{padding:38px 27px}
+  .dealSlide .in{padding:34px 27px}
+  .mobileBar{display:grid}
+  .floatBtns{display:none}
+  body{padding-bottom:86px}
+  .logo .n{font-size:26px}
 }
 @media(max-width:480px){
-  .grid{grid-template-columns:1fr 1fr}
   .cats{grid-template-columns:repeat(2,1fr)}
   .card .bd{padding:13px}
   .card h3{font-size:14.5px}
-  .addBtn{padding:9px 14px;font-size:12.5px}
+  .addBtn{padding:9px 15px;font-size:12.5px}
   .footGrid{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
+<div id="preloader">
+  <div class="pizza">🍕</div>
+  <div class="t">MR. <span>PIZZA</span></div>
+  <div class="bar"><i></i></div>
+</div>
+
 <div class="demoBar">✨ Ye ek <b>DEMO redesign</b> hai — <b>Asim Digital Hub</b> ki taraf se Mr. Pizza ke liye tayyar kiya gaya</div>
 
 <div class="topStrip"><div class="wrap">
-  <span>🛵 <b>FREE Home Delivery</b> — minimum order Rs. 999</span>
+  <span><span class="pulseDot"></span><b>OPEN NOW</b> &nbsp;·&nbsp; 🛵 <b>FREE Home Delivery</b> — minimum order Rs. 999</span>
   <span>⏱️ Delivery 30–40 minutes &nbsp;·&nbsp; 📍 Abbottabad &amp; Mansehra</span>
 </div></div>
 
@@ -282,7 +407,7 @@ footer a:hover{color:var(--amber)}
   </a>
   <div class="navLinks" id="navLinks">
     <a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a>
-    <a href="#story">Our Story</a><a href="#branches">Branches</a><a href="#reviews">Reviews</a>
+    <a href="#story">Our Story</a><a href="#branches">Branches</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
   </div>
   <div class="navBtns">
     <a class="callBtn" href="tel:+923005003494">📞 0300-5003494</a>
@@ -291,51 +416,75 @@ footer a:hover{color:var(--amber)}
   </div>
 </nav></div></header>
 
-<!-- HERO SLIDER -->
+<!-- HERO -->
 <div class="hero" id="home">
+  <div class="heroBg" id="heroBg"></div>
+  <div class="floatFood" style="top:12%;left:3%;font-size:52px">🍅</div>
+  <div class="floatFood" style="bottom:16%;left:5%;font-size:44px;animation-delay:1.2s">🧀</div>
+  <div class="floatFood" style="top:16%;right:4%;font-size:48px;animation-delay:.6s">🌶️</div>
   <div class="wrap"><div class="slides" id="slides"></div></div>
   <button class="arrow prev" id="prevBtn">‹</button>
   <button class="arrow next" id="nextBtn">›</button>
   <div class="dots" id="dots"></div>
+  <div class="progress" id="heroProg"></div>
 </div>
 
 <div class="marquee"><div class="track" id="mqTrack"></div></div>
 
 <!-- CATEGORIES -->
-<section style="padding-bottom:10px"><div class="wrap">
-  <div class="secHead">
+<section style="padding-bottom:8px"><div class="wrap">
+  <div class="secHead rv">
     <div class="kick">🍽️ Explore</div>
     <h2>What Are You <span>Craving?</span></h2>
     <p>Pizza se lekar burgers, rolls, Chinese aur steaks tak — sab kuch ek hi jagah, fresh aur garam.</p>
   </div>
-  <div class="cats" id="cats"></div>
+  <div class="cats rv" id="cats"></div>
 </div></section>
 
 <!-- MENU -->
 <section class="menuSec" id="menu"><div class="wrap">
-  <div class="secHead">
+  <div class="secHead rv">
     <div class="kick">🔥 Our Menu</div>
     <h2>Fresh From <span>The Oven</span></h2>
     <p>Apni pasand chunein, cart mein dalen aur WhatsApp par order bhej dein — bas itna asaan.</p>
   </div>
-  <div class="pills" id="pills"></div>
+  <div class="menuTools rv">
+    <label class="searchBox">🔍 <input id="searchInp" type="text" placeholder="Search pizza, burger, roll..."></label>
+  </div>
+  <div class="pills rv" id="pills"></div>
   <div class="grid" id="menuGrid"></div>
 </div></section>
 
-<!-- DEALS -->
+<!-- DEALS SLIDER -->
 <section id="deals"><div class="wrap">
-  <div class="secHead">
+  <div class="secHead rv">
     <div class="kick">🎉 Special Offers</div>
     <h2>Deals You <span>Can't Resist</span></h2>
     <p>Save up to 50% — Birthday Packages, Crispy Bundles, Buy 1 Get 4 Free aur Super Masti Combos.</p>
   </div>
-  <div class="deals" id="dealGrid"></div>
+  <div class="dealWrap rv">
+    <div class="dealTrack" id="dealTrack"></div>
+  </div>
+  <div class="dealDots" id="dealDots"></div>
 </div></section>
+
+<!-- GALLERY -->
+<section class="gallerySec"><div class="wrap">
+  <div class="secHead rv">
+    <div class="kick">📸 Gallery</div>
+    <h2>Straight From <span>Our Kitchen</span></h2>
+  </div>
+</div>
+<div class="galMask"><div class="galTrack" id="galTrack"></div></div>
+</section>
 
 <!-- STORY -->
 <section class="story" id="story"><div class="wrap">
-  <img class="main" src="https://eytsownrsujphibqpimt.supabase.co/storage/v1/object/public/menu-images/mr-pizza-special.jpg" alt="Mr. Pizza Special">
-  <div>
+  <div class="imgBox rv-l">
+    <img class="main" src="https://eytsownrsujphibqpimt.supabase.co/storage/v1/object/public/menu-images/mr-pizza-special.jpg" alt="Mr. Pizza Special">
+    <div class="expBadge"><b>68+</b><span>Menu Items</span></div>
+  </div>
+  <div class="rv-r">
     <div class="kick">❤️ Our Story</div>
     <h2>Love In <span>Every Bite</span></h2>
     <p>Ek chhoti si family kitchen se Abbottabad ki pasandeeda neighbourhood pizzeria tak — Mr. Pizza ka safar mohabbat, fresh ingredients aur har customer ko family samajhne se bana hai. Ab Mansehra mein bhi wahi zaiqa, wahi quality.</p>
@@ -350,21 +499,20 @@ footer a:hover{color:var(--amber)}
 
 <!-- BRANCHES + MAPS -->
 <section id="branches"><div class="wrap">
-  <div class="secHead">
+  <div class="secHead rv">
     <div class="kick">📍 Visit Us</div>
     <h2>Our <span>Branches</span></h2>
-    <p>Dono branches ki live location map par dekhein — Directions dabayein aur seedha hamare paas pohanch jayein.</p>
+    <p>Dono branches ki live GPS location map par dekhein — Directions dabayein aur seedha hamare paas pohanch jayein.</p>
   </div>
   <div class="branches">
-    <div class="branch">
-      <iframe title="Mr. Pizza Abbottabad location map" loading="lazy" src="https://www.google.com/maps?q=Mr+Pizza+Mr+Plaza+Opp+AMC+Mandian+Abbottabad&output=embed"></iframe>
+    <div class="branch rv-l">
+      <iframe title="Mr. Pizza Abbottabad GPS location map" loading="lazy" src="https://www.google.com/maps?q=Mr+Pizza+Mr+Plaza+Opp+AMC+Mandian+Abbottabad&output=embed"></iframe>
       <div class="bd">
         <span class="city">Main Outlet</span>
         <h3>Abbottabad</h3>
         <p class="addr">Mr Plaza, Opp AMC, Mandian, Abbottabad</p>
         <div class="rows">
-          <span>📞 0992-414178</span>
-          <span>📱 0300-5003494</span>
+          <span>📞 0992-414178 &nbsp;·&nbsp; 📱 0300-5003494</span>
           <span>🕐 Open Daily — Dine-in, Takeaway &amp; Delivery</span>
         </div>
         <div class="btns">
@@ -374,15 +522,14 @@ footer a:hover{color:var(--amber)}
         </div>
       </div>
     </div>
-    <div class="branch">
-      <iframe title="Mr. Pizza Mansehra location map" loading="lazy" src="https://www.google.com/maps?q=Mr+Pizza+K.K+Plaza+Upper+Channai+Abbottabad+Road+Mansehra&output=embed"></iframe>
+    <div class="branch rv-r">
+      <iframe title="Mr. Pizza Mansehra GPS location map" loading="lazy" src="https://www.google.com/maps?q=Mr+Pizza+K.K+Plaza+Upper+Channai+Abbottabad+Road+Mansehra&output=embed"></iframe>
       <div class="bd">
         <span class="city">Second Outlet</span>
         <h3>Mansehra</h3>
         <p class="addr">K.K Plaza, near Saadi CNG, Upper Channai, Abbottabad Road, Mansehra</p>
         <div class="rows">
-          <span>📞 0997-391645</span>
-          <span>📞 0997-391630</span>
+          <span>📞 0997-391645 &nbsp;·&nbsp; 📞 0997-391630</span>
           <span>🕐 Open Daily — Dine-in, Takeaway &amp; Delivery</span>
         </div>
         <div class="btns">
@@ -397,25 +544,34 @@ footer a:hover{color:var(--amber)}
 
 <!-- REVIEWS -->
 <section class="reviews" id="reviews"><div class="wrap">
-  <div class="secHead">
+  <div class="secHead rv">
     <div class="kick">⭐ Customer Love</div>
     <h2>What People <span>Say</span></h2>
     <p>Abbottabad aur Mansehra ke khane ke shoqeenon ki pasand.</p>
   </div>
   <div class="revGrid">
-    <div class="rev"><div class="stars">★★★★★</div><p>"Family ke sath aksar yahan aate hain. Mr. Pizza Special ka zaiqa kamaal hai aur bachon ko Heart Pizza bohat pasand hai. Staff bhi bohat acha hai."</p><div class="who"><span class="ava">A</span><span><b>Ahmed Raza</b><span>Abbottabad</span></span></div></div>
-    <div class="rev"><div class="stars">★★★★★</div><p>"Delivery hamesha time par aur pizza garam milta hai. Afghani Tikka aur Malai Boti hamari family ki favourite hain. Rates bhi bohat munasib hain."</p><div class="who"><span class="ava">F</span><span><b>Fatima Noor</b><span>Mansehra</span></span></div></div>
-    <div class="rev"><div class="stars">★★★★★</div><p>"Tower Burger aur Loaded Fries try karein, maza aa jayega! Deals mein Buy 1 Get 4 Free wali offer doston ke sath party ke liye best hai."</p><div class="who"><span class="ava">U</span><span><b>Usman Tariq</b><span>Abbottabad</span></span></div></div>
+    <div class="rev rv"><div class="stars">★★★★★</div><p>"Family ke sath aksar yahan aate hain. Mr. Pizza Special ka zaiqa kamaal hai aur bachon ko Heart Pizza bohat pasand hai. Staff bhi bohat acha hai."</p><div class="who"><span class="ava">A</span><span><b>Ahmed Raza</b><span>Abbottabad</span></span></div></div>
+    <div class="rev rv"><div class="stars">★★★★★</div><p>"Delivery hamesha time par aur pizza garam milta hai. Afghani Tikka aur Malai Boti hamari family ki favourite hain. Rates bhi bohat munasib hain."</p><div class="who"><span class="ava">F</span><span><b>Fatima Noor</b><span>Mansehra</span></span></div></div>
+    <div class="rev rv"><div class="stars">★★★★★</div><p>"Tower Burger aur Loaded Fries try karein, maza aa jayega! Deals mein Buy 1 Get 4 Free wali offer doston ke sath party ke liye best hai."</p><div class="who"><span class="ava">U</span><span><b>Usman Tariq</b><span>Abbottabad</span></span></div></div>
   </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <div class="secHead rv">
+    <div class="kick">❓ FAQ</div>
+    <h2>Common <span>Questions</span></h2>
+  </div>
+  <div class="faq rv" id="faqBox"></div>
 </div></section>
 
 <!-- ORDER BANNER -->
 <section style="padding-top:0"><div class="wrap">
-  <div class="orderBanner">
+  <div class="orderBanner rv">
     <div>
       <h2>Hungry? Order <span>Right Now!</span></h2>
       <p>Call karein ya WhatsApp par message bhejein — Rs. 999+ ke order par <b>home delivery bilkul FREE</b>, aur khana 30–40 minute mein aap ke darwaze par.</p>
-      <div style="display:flex;gap:13px;margin-top:26px;flex-wrap:wrap">
+      <div style="display:flex;gap:13px;margin-top:27px;flex-wrap:wrap">
         <a class="btnRed" target="_blank" href="https://wa.me/923005003494?text=Assalamualaikum!%20Mujhe%20order%20karna%20hai.">💬 WhatsApp Order</a>
         <a class="btnGhost" href="#menu">🍕 Menu Dekhein</a>
       </div>
@@ -430,14 +586,14 @@ footer a:hover{color:var(--amber)}
 <footer><div class="wrap">
   <div class="footGrid">
     <div>
-      <a class="logo" href="#home" style="margin-bottom:16px">
+      <a class="logo" href="#home" style="margin-bottom:17px">
         <span class="logoMark">🍕</span>
         <span><span class="n">MR. <span>PIZZA</span></span><br><span class="s">Abbottabad · Mansehra</span></span>
       </a>
       <p>Abbottabad's family pizzeria — fresh, affordable, and always fired up. Love in every bite.</p>
     </div>
     <div><h4>Quick Links</h4>
-      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#story">Our Story</a><a href="#branches">Branches</a>
+      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#story">Our Story</a><a href="#branches">Branches</a><a href="#faq">FAQ</a>
     </div>
     <div><h4>Popular</h4>
       <a href="#menu">Mr. Pizza Special</a><a href="#menu">Afghani Tikka</a><a href="#menu">Tower Burger</a><a href="#menu">Loaded Fries</a><a href="#deals">Buy 1 Get 4 Free</a>
@@ -459,6 +615,13 @@ footer a:hover{color:var(--amber)}
   <a class="fWa" target="_blank" href="https://wa.me/923005003494?text=Assalamualaikum!%20Mujhe%20order%20karna%20hai." aria-label="WhatsApp order">💬</a>
   <a class="fCall" href="tel:+923005003494" aria-label="Call Mr Pizza">📞</a>
 </div>
+
+<nav class="mobileBar">
+  <a href="#home"><span class="ic">🏠</span>Home</a>
+  <a href="#menu"><span class="ic">🍕</span>Menu</a>
+  <a href="tel:+923005003494"><span class="ic">📞</span>Call</a>
+  <button class="mbCart" id="mbCartBtn"><span class="ic">🛒</span>Cart<span class="mbCount" id="mbCount">0</span></button>
+</nav>
 
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer">
@@ -482,7 +645,19 @@ footer a:hover{color:var(--amber)}
 var IMG = "https://eytsownrsujphibqpimt.supabase.co/storage/v1/object/public/menu-images/";
 var WA_NUM = "923005003494";
 
-/* ---------- hero slides ---------- */
+/* preloader */
+window.addEventListener('load', function(){
+  setTimeout(function(){ document.getElementById('preloader').classList.add('done'); }, 650);
+});
+setTimeout(function(){ document.getElementById('preloader').classList.add('done'); }, 3200);
+
+/* reveal on scroll */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.12});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(function(el){ io.observe(el); });
+
+/* ---------- hero slider ---------- */
 var SLIDES = [
   { tag:"🔥 Abbottabad's Family Pizzeria", h:'LOVE IN<br><span class="hl">EVERY BITE</span>',
     p:"Fresh dough, premium cheese aur dil se bani toppings — Mr. Pizza ka har slice ek kahani hai. Ab Abbottabad aur Mansehra dono mein.",
@@ -494,25 +669,53 @@ var SLIDES = [
     p:"Rs. 999+ ke order par delivery bilkul FREE — aur khana sirf 30–40 minute mein garam garam aap ke darwaze par.",
     img:"tower-burger.jpg", badge:"Tower Burger", price:"Rs. 1,199", off:"FREE<br>DELIVERY" }
 ];
-var slidesEl = document.getElementById('slides'), dotsEl = document.getElementById('dots');
+var slidesEl = document.getElementById('slides'), dotsEl = document.getElementById('dots'), bgEl = document.getElementById('heroBg');
+bgEl.innerHTML = SLIDES.map(function(s,i){
+  return '<div class="bg'+(i===0?' on':'')+'" style="background-image:url('+IMG+s.img+')"></div>';
+}).join('');
 slidesEl.innerHTML = SLIDES.map(function(s,i){
   return '<div class="slide'+(i===0?' on':'')+'"><div>'
     + '<span class="tag">'+s.tag+'</span><h1>'+s.h+'</h1><p>'+s.p+'</p>'
     + '<div class="cta"><a class="btnRed" href="#menu">🍕 Order Now</a><a class="btnGhost" href="#deals">🎉 View Deals</a></div>'
-    + '<div class="stats"><div><b>68+</b><span>Menu Items</span></div><div><b>2</b><span>Branches</span></div><div><b>30<span style="font-size:18px">min</span></b><span>Delivery</span></div></div>'
+    + '<div class="stats"><div><b><span class="count" data-to="68">0</span>+</b><span>Menu Items</span></div>'
+    + '<div><b><span class="count" data-to="2">0</span></b><span>Branches</span></div>'
+    + '<div><b><span class="count" data-to="30">0</span><span style="font-size:19px">min</span></b><span>Delivery</span></div></div>'
     + '</div><div class="slideImg"><div class="ring"><img src="'+IMG+s.img+'" alt="'+s.badge+'"></div>'
     + '<div class="offBadge">'+s.off+'</div>'
     + '<div class="priceBadge"><small>'+s.badge+'</small><b>'+s.price+'</b></div>'
     + '</div></div>';
 }).join('');
 dotsEl.innerHTML = SLIDES.map(function(_,i){ return '<button data-i="'+i+'" class="'+(i===0?'on':'')+'" aria-label="Slide '+(i+1)+'"></button>'; }).join('');
-var cur = 0, timer = null;
+
+function countUp(scope){
+  scope.querySelectorAll('.count').forEach(function(el){
+    var to = Number(el.dataset.to), t0 = null;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1300);
+      el.textContent = Math.round(to * (1 - Math.pow(1-p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+var cur = 0, timer = null, progEl = document.getElementById('heroProg'), SLIDE_MS = 5600;
 function go(n){
   cur = (n + SLIDES.length) % SLIDES.length;
-  var sl = slidesEl.children, dt = dotsEl.children;
-  for (var i=0;i<sl.length;i++){ sl[i].classList.toggle('on', i===cur); dt[i].classList.toggle('on', i===cur); }
+  var sl = slidesEl.children, dt = dotsEl.children, bg = bgEl.children;
+  for (var i=0;i<sl.length;i++){
+    sl[i].classList.toggle('on', i===cur);
+    dt[i].classList.toggle('on', i===cur);
+    bg[i].classList.toggle('on', i===cur);
+  }
+  countUp(sl[cur]);
+  progEl.style.transition = 'none'; progEl.style.width = '0';
+  requestAnimationFrame(function(){
+    progEl.style.transition = 'width ' + SLIDE_MS + 'ms linear';
+    progEl.style.width = '100%';
+  });
 }
-function auto(){ clearInterval(timer); timer = setInterval(function(){ go(cur+1); }, 5200); }
+function auto(){ clearInterval(timer); timer = setInterval(function(){ go(cur+1); }, SLIDE_MS); }
 document.getElementById('nextBtn').onclick = function(){ go(cur+1); auto(); };
 document.getElementById('prevBtn').onclick = function(){ go(cur-1); auto(); };
 dotsEl.onclick = function(e){ var b = e.target.closest('button'); if(b){ go(Number(b.dataset.i)); auto(); } };
@@ -524,10 +727,10 @@ slidesEl.addEventListener('touchend', function(e){
   if (Math.abs(dx) > 45){ go(cur + (dx < 0 ? 1 : -1)); auto(); }
   tx = null;
 }, {passive:true});
-auto();
+go(0); auto();
 
 /* ---------- marquee ---------- */
-var MQ = ["🍕 BUY 1 GET 4 FREE","🛵 FREE DELIVERY RS. 999+","🎂 BIRTHDAY PACKAGES","🍔 TOWER BURGER RS. 1,199","🔥 SAVE UP TO 50%","⏱️ 30–40 MIN DELIVERY","📍 ABBOTTABAD & MANSEHRA"];
+var MQ = ["🍕 BUY 1 GET 4 FREE","🛵 FREE DELIVERY RS. 999+","🎂 BIRTHDAY PACKAGES","🍔 TOWER BURGER RS. 1,199","🔥 SAVE UP TO 50%","⏱️ 30–40 MIN DELIVERY","📍 ABBOTTABAD & MANSEHRA","⭐ LOVE IN EVERY BITE"];
 var mqHtml = MQ.map(function(t){ return '<span>'+t+'</span>'; }).join('');
 document.getElementById('mqTrack').innerHTML = mqHtml + mqHtml;
 
@@ -542,7 +745,6 @@ var CATS = [
   { id:'pasta', ic:'🍝', n:'Pasta & Steaks' }
 ];
 var MENU = [
-  /* pizzas */
   {n:'Mr. Pizza Special',p:799,c:'pizza',img:'mr-pizza-special.jpg',d:'Special chicken, extra cheese, mushroom, olives, sausages, sweet corn, pepperoni & capsicum.',b:'Best Seller',r:'4.9'},
   {n:'Afghani Tikka',p:1399,c:'pizza',img:'afghani-tikka-pizza.jpg',d:'Afghani BBQ tikka chunks with mayonnaise & onion, special pizza sauce.',b:'Chef Special',r:'4.9'},
   {n:'Chicken Tikka',p:1299,c:'pizza',img:'chicken-tikka-pizza.jpg',d:'Chicken chunks, capsicum, BBQ sauce, mozzarella & cheddar cheese.',r:'4.8'},
@@ -555,61 +757,58 @@ var MENU = [
   {n:'Vegetable Pizza',p:1099,c:'pizza',img:'vegetable-pizza.jpg',d:'Sweet corn, mushroom, capsicum, onion, tomato & green chilli.',r:'4.6'},
   {n:'Chicken Fajita',p:1299,c:'pizza',img:'chicken-fajita-pizza.jpg',d:'Garlic grilled chicken, smoked chicken, capsicum & pepperoni.',r:'4.7'},
   {n:'Kabab Crust Pizza',p:799,c:'pizza',img:'kabab-crust-pizza.jpg',d:'Marinated chicken, cheese, olives & chicken kabab chunks.',r:'4.7'},
-  /* burgers */
   {n:'Tower Burger',p:1199,c:'burger',img:'tower-burger.jpg',d:'Double crispy fillet with cheese, hash brown & special sauce.',b:'Best Seller',r:'4.9'},
   {n:'Zinger Burger',p:899,c:'burger',img:'zinger-burger.jpg',d:'Spicy crispy chicken fillet with hot mayo & lettuce.',b:'Spicy 🌶️',r:'4.8'},
   {n:'Beef Burger',p:899,c:'burger',img:'beef-burger.jpg',d:'Juicy seasoned beef patty with special sauce & pickles.',r:'4.7'},
   {n:'Grill Burger',p:799,c:'burger',img:'grill-burger.jpg',d:'Grilled chicken breast with caramelized onions & smokey BBQ sauce.',r:'4.7'},
   {n:'Chicken Burger',p:699,c:'burger',img:'chicken-burger.jpg',d:'Classic crispy chicken fillet burger with lettuce & mayo.',r:'4.6'},
-  /* rolls */
   {n:'Crispy Paratha Roll',p:399,c:'rolls',img:'crispy-paratha-roll.jpg',d:'Crispy fried chicken tenders in flaky paratha with garlic mayo.',b:'Popular',r:'4.8'},
   {n:'Chicken Shawarma',p:250,c:'rolls',img:'chicken-shawarma.jpg',d:'Tender marinated chicken in warm pita with garlic sauce.',r:'4.7'},
   {n:'Zinger Shawarma',p:350,c:'rolls',img:'zinger-shawarma.jpg',d:'Crunchy zinger chicken strips in soft pita with spicy sauce.',r:'4.7'},
   {n:'Afghani Wraps',p:450,c:'rolls',img:'afghani-wraps.jpg',d:'Creamy Afghani BBQ chicken with sweet onions & yogurt sauce.',r:'4.8'},
   {n:'Mexican Wrap',p:450,c:'rolls',img:'mexican-wrap.jpg',d:'Spiced chicken with jalapenos, sweet corn, cheese & salsa.',r:'4.6'},
   {n:'Kabab Paratha Roll',p:399,c:'rolls',img:'kabab-paratha-roll.jpg',d:'Juicy seekh kabab in golden paratha with mint chutney.',r:'4.7'},
-  /* chicken & fries */
   {n:'Loaded Fries',p:699,c:'chicken',img:'loaded-fries.jpg',d:'Fries loaded with cheese sauce, chicken chunks & jalapenos.',b:'Best Seller',r:'4.9'},
   {n:'Chicken 4 Pcs',p:899,c:'chicken',img:'chicken-4pcs.jpg',d:'4 pcs golden crispy fried chicken with rolls & coleslaw.',r:'4.8'},
   {n:'Hot Wings 10 Pcs',p:799,c:'chicken',img:'hot-wings-10pcs.jpg',d:'10 fiery chicken wings tossed in bold hot spices.',b:'Spicy 🌶️',r:'4.7'},
   {n:'Nuggets 10 Pcs',p:699,c:'chicken',img:'nuggets-10pcs.jpg',d:'10 pieces of golden crispy chicken nuggets.',r:'4.7'},
   {n:'Dhaka Chicken 10 Pcs',p:799,c:'chicken',img:'dhaka-chicken-10pcs.jpg',d:'Sesame-coated crispy chicken tenders, fried golden.',r:'4.8'},
   {n:'Large Fries',p:399,c:'chicken',img:'large-fries.jpg',d:'Jumbo golden fries with ketchup & garlic mayo dips.',r:'4.6'},
-  /* chinese & desi */
   {n:'Special Fried Rice',p:699,c:'chinese',img:'special-fried-rice.jpg',d:"Chef's special fried rice with chicken, prawns, egg & vegetables.",b:'Chef Special',r:'4.8'},
   {n:'Chicken Chowmin',p:599,c:'chinese',img:'chicken-chowmin.jpg',d:'Stir-fried noodles with chicken & fresh vegetables.',r:'4.7'},
   {n:'Chicken Shashlik with Rice',p:799,c:'chinese',img:'chicken-shashlik-rice.jpg',d:'Grilled chicken skewers in sweet tangy sauce over rice.',r:'4.7'},
   {n:'Chicken Boneless Handi',p:999,c:'chinese',img:'chicken-boneless-handi.jpg',d:'Slow-cooked boneless chicken in rich aromatic gravy.',r:'4.8'},
   {n:'Seekh Kabab',p:799,c:'chinese',img:'seekh-kabab.jpg',d:'Tender spiced chicken seekh kababs grilled over charcoal.',r:'4.8'},
   {n:'Chicken Jalfrazi',p:999,c:'chinese',img:'chicken-jalfrazi.jpg',d:'Boneless chicken with bell peppers, tomatoes & egg.',r:'4.6'},
-  /* pasta & steaks */
   {n:'Alfredo Pasta',p:799,c:'pasta',img:'alfredo-pasta.jpg',d:'Fettuccine in creamy parmesan alfredo sauce with grilled chicken.',b:'Popular',r:'4.8'},
   {n:'Special Pasta',p:899,c:'pasta',img:'special-pasta.jpg',d:'Signature pasta with mixed sauces, chicken, olives & cheese.',r:'4.8'},
   {n:'Mexican Steak',p:1199,c:'pasta',img:'mexican-steak.jpg',d:'Spicy Mexican steak with sauce, cheese & sliced jalapenos.',b:'Premium',r:'4.9'},
   {n:'Club Sandwich',p:599,c:'pasta',img:'club-sandwich.jpg',d:'Triple-decker club with chicken, egg, cheese & mayo.',r:'4.7'}
 ];
 
-/* ---------- categories + pills + grid ---------- */
-var activeCat = 'all';
+var activeCat = 'all', query = '';
 var catsEl = document.getElementById('cats'), pillsEl = document.getElementById('pills'), gridEl = document.getElementById('menuGrid');
 function catCount(id){ return id==='all' ? MENU.length : MENU.filter(function(m){return m.c===id;}).length; }
 catsEl.innerHTML = CATS.slice(1).map(function(c){
-  return '<div class="cat" data-cat="'+c.id+'"><div class="ic">'+c.ic+'</div><b>'+c.n+'</b><span>'+catCount(c.id)+' items</span></div>';
+  return '<div class="cat" data-cat="'+c.id+'"><span class="ic">'+c.ic+'</span><b>'+c.n+'</b><span>'+catCount(c.id)+' items</span></div>';
 }).join('');
 pillsEl.innerHTML = CATS.map(function(c){
   return '<button class="pill'+(c.id==='all'?' on':'')+'" data-cat="'+c.id+'">'+c.ic+' '+c.n+'</button>';
 }).join('');
 function renderMenu(){
-  var items = MENU.filter(function(m){ return activeCat==='all' || m.c===activeCat; });
-  gridEl.innerHTML = items.map(function(m){
+  var items = MENU.filter(function(m){
+    return (activeCat==='all' || m.c===activeCat) &&
+           (!query || (m.n+' '+m.d).toLowerCase().indexOf(query) !== -1);
+  });
+  gridEl.innerHTML = items.length ? items.map(function(m, i){
     var idx = MENU.indexOf(m);
-    return '<div class="card"><div class="ph"><img loading="lazy" src="'+IMG+m.img+'" alt="'+m.n+'">'
+    return '<div class="card" style="animation-delay:'+(i%8*0.06)+'s"><div class="ph"><img loading="lazy" src="'+IMG+m.img+'" alt="'+m.n+'">'
       + (m.b ? '<span class="badge">'+m.b+'</span>' : '')
       + '<span class="rate">★ '+m.r+'</span></div>'
       + '<div class="bd"><h3>'+m.n+'</h3><p>'+m.d+'</p>'
       + '<div class="ft"><span class="pr"><small>Rs.</small> '+m.p.toLocaleString()+'</span>'
       + '<button class="addBtn" data-add="'+idx+'">Add +</button></div></div></div>';
-  }).join('');
+  }).join('') : '<div class="noResult">🔍 Kuch nahi mila — doosra naam try karein ya category badlein.</div>';
   var pills = pillsEl.children;
   for (var i=0;i<pills.length;i++) pills[i].classList.toggle('on', pills[i].dataset.cat===activeCat);
   var cats = catsEl.children;
@@ -622,22 +821,66 @@ catsEl.onclick = function(e){
   setCat(c.dataset.cat);
   document.getElementById('menu').scrollIntoView({behavior:'smooth'});
 };
+document.getElementById('searchInp').addEventListener('input', function(){
+  query = this.value.trim().toLowerCase(); renderMenu();
+});
 renderMenu();
 
-/* ---------- deals ---------- */
+/* ---------- deals slider ---------- */
 var DEALS = [
-  { off:'Buy 1 Get 4 Free', h:'SUPER MASTI COMBO', p:'Family party ka pura intezam — pizzas, sides aur drinks ke sath zabardast bachat.', img:'super-supreme-pizza.jpg', pr:'Rs. 2,499', was:'Rs. 4,999' },
-  { off:'Birthday Special', h:'BIRTHDAY PACKAGE', p:'Bachon ki birthday ke liye Heart Pizza, nuggets, fries aur drinks — sab ek package mein.', img:'heart-pizza.jpg', pr:'Rs. 1,999', was:'Rs. 3,499' },
-  { off:'Crispy Bundle', h:'CRISPY BUNDLE', p:'Crispy chicken, hot wings, loaded fries aur nuggets — crispy lovers ke liye perfect.', img:'loaded-fries.jpg', pr:'Rs. 1,499', was:'Rs. 2,499' }
+  { off:'🎉 Buy 1 Get 4 Free', h:'SUPER MASTI <span>COMBO</span>', p:'Family party ka pura intezam — pizzas, sides aur drinks ke sath zabardast bachat. Doston aur family ke sath share karein!', img:'super-supreme-pizza.jpg', pr:'Rs. 2,499', was:'Rs. 4,999' },
+  { off:'🎂 Birthday Special', h:'BIRTHDAY <span>PACKAGE</span>', p:'Bachon ki birthday ke liye Heart Pizza, nuggets, fries aur drinks — sab kuch ek hi package mein, tension-free party!', img:'heart-pizza.jpg', pr:'Rs. 1,999', was:'Rs. 3,499' },
+  { off:'🍗 Crispy Bundle', h:'CRISPY <span>BUNDLE</span>', p:'Crispy chicken, hot wings, loaded fries aur nuggets — crispy lovers ke liye perfect combo, har bite mein crunch!', img:'loaded-fries.jpg', pr:'Rs. 1,499', was:'Rs. 2,499' }
 ];
-document.getElementById('dealGrid').innerHTML = DEALS.map(function(d){
-  return '<div class="deal"><img loading="lazy" src="'+IMG+d.img+'" alt="'+d.h+'"><div class="in">'
+var dealTrack = document.getElementById('dealTrack'), dealDots = document.getElementById('dealDots');
+dealTrack.innerHTML = DEALS.map(function(d){
+  return '<div class="dealSlide"><img loading="lazy" src="'+IMG+d.img+'" alt="deal"><div class="in">'
     + '<span class="off">'+d.off+'</span><h3>'+d.h+'</h3><p>'+d.p+'</p>'
-    + '<div class="pr"><s>'+d.was+'</s>'+d.pr+'</div></div></div>';
+    + '<div class="pr"><s>'+d.was+'</s>'+d.pr+'</div>'
+    + '<a class="btnRed" target="_blank" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent('Assalamualaikum! Mujhe ye deal order karni hai.')+'">💬 Deal Order Karein</a>'
+    + '</div></div>';
 }).join('');
+dealDots.innerHTML = DEALS.map(function(_,i){ return '<button data-i="'+i+'" class="'+(i===0?'on':'')+'" aria-label="Deal '+(i+1)+'"></button>'; }).join('');
+var dCur = 0, dTimer = null;
+function dealGo(n){
+  dCur = (n + DEALS.length) % DEALS.length;
+  dealTrack.style.transform = 'translateX(-' + (dCur*100) + '%)';
+  var dt = dealDots.children;
+  for (var i=0;i<dt.length;i++) dt[i].classList.toggle('on', i===dCur);
+}
+function dealAuto(){ clearInterval(dTimer); dTimer = setInterval(function(){ dealGo(dCur+1); }, 4600); }
+dealDots.onclick = function(e){ var b=e.target.closest('button'); if(b){ dealGo(Number(b.dataset.i)); dealAuto(); } };
+dealAuto();
+
+/* ---------- gallery ---------- */
+var GAL = ['mr-pizza-special.jpg','tower-burger.jpg','afghani-tikka-pizza.jpg','loaded-fries.jpg','heart-pizza.jpg','zinger-burger.jpg','malai-boti-pizza.jpg','hot-wings-10pcs.jpg','alfredo-pasta.jpg','crispy-paratha-roll.jpg'];
+var galHtml = GAL.map(function(g){ return '<img loading="lazy" src="'+IMG+g+'" alt="Mr Pizza gallery">'; }).join('');
+document.getElementById('galTrack').innerHTML = galHtml + galHtml;
+
+/* ---------- FAQ ---------- */
+var FAQS = [
+  {q:'Free home delivery kab milti hai?', a:'Rs. 999 ya us se zyada ke order par home delivery bilkul FREE hai — Abbottabad aur Mansehra dono branches se.'},
+  {q:'Delivery mein kitna time lagta hai?', a:'Order confirm hone ke baad aam tor par 30–40 minute mein khana garam garam aap ke darwaze par pohanch jata hai.'},
+  {q:'Order kaise karun?', a:'Is website par menu se items cart mein dalen aur "WhatsApp Par Order Bhejein" dabayein — order seedha hamare WhatsApp par aa jayega. Ya call karein: Abbottabad 0300-5003494, Mansehra 0997-391645.'},
+  {q:'Branches kahan hain?', a:'Abbottabad: Mr Plaza, Opp AMC, Mandian. Mansehra: K.K Plaza, near Saadi CNG, Upper Channai, Abbottabad Road. Upar map mein Directions bhi di gayi hain.'},
+  {q:'Birthday party ke liye package hai?', a:'Ji haan! Birthday Packages, Crispy Bundles, Buy 1 Get 4 Free aur Super Masti Combos available hain — details ke liye WhatsApp par message karein.'}
+];
+document.getElementById('faqBox').innerHTML = FAQS.map(function(f){
+  return '<div class="faqItem"><button class="faqQ">'+f.q+'<span class="pl">+</span></button>'
+    + '<div class="faqA"><p>'+f.a+'</p></div></div>';
+}).join('');
+document.getElementById('faqBox').onclick = function(e){
+  var btn = e.target.closest('.faqQ'); if(!btn) return;
+  var item = btn.parentElement, ans = item.querySelector('.faqA');
+  var open = item.classList.contains('open');
+  document.querySelectorAll('.faqItem.open').forEach(function(it){
+    it.classList.remove('open'); it.querySelector('.faqA').style.maxHeight = '0';
+  });
+  if (!open){ item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+};
 
 /* ---------- cart ---------- */
-var cart = {}; /* idx -> qty */
+var cart = {};
 var drawer = document.getElementById('drawer'), overlay = document.getElementById('overlay');
 function toast(t){
   var el = document.getElementById('toast');
@@ -652,6 +895,7 @@ function cartTotals(){
 function renderCart(){
   var t = cartTotals();
   document.getElementById('cartCount').textContent = t.count;
+  document.getElementById('mbCount').textContent = t.count;
   var box = document.getElementById('cartItems');
   var keys = Object.keys(cart);
   if (!keys.length){
@@ -679,11 +923,34 @@ function renderCart(){
     + '\nNaam: \nAddress: ';
   document.getElementById('checkoutBtn').href = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg);
 }
+function flyToCart(imgEl){
+  try{
+    var target = window.innerWidth <= 840 ? document.getElementById('mbCartBtn') : document.getElementById('cartOpen');
+    var r1 = imgEl.getBoundingClientRect(), r2 = target.getBoundingClientRect();
+    var dot = document.createElement('img');
+    dot.src = imgEl.src; dot.className = 'flyDot';
+    dot.style.left = (r1.left + r1.width/2 - 26) + 'px';
+    dot.style.top = (r1.top + r1.height/2 - 26) + 'px';
+    document.body.appendChild(dot);
+    requestAnimationFrame(function(){
+      dot.style.left = (r2.left + r2.width/2 - 13) + 'px';
+      dot.style.top = (r2.top + r2.height/2 - 13) + 'px';
+      dot.style.width = '26px'; dot.style.height = '26px'; dot.style.opacity = '.35';
+    });
+    setTimeout(function(){
+      dot.remove();
+      var cc = document.getElementById('cartCount');
+      cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump');
+    }, 880);
+  }catch(e){}
+}
 gridEl.onclick = function(e){
   var b = e.target.closest('[data-add]'); if(!b) return;
   var idx = b.dataset.add;
   cart[idx] = (cart[idx]||0) + 1;
   renderCart();
+  var cardImg = b.closest('.card').querySelector('.ph img');
+  if (cardImg) flyToCart(cardImg);
   b.textContent = 'Added ✓'; b.classList.add('added');
   setTimeout(function(){ b.textContent = 'Add +'; b.classList.remove('added'); }, 1100);
   toast('🛒 ' + MENU[idx].n + ' cart mein add ho gaya');
@@ -697,6 +964,7 @@ document.getElementById('cartItems').onclick = function(e){
 function openCart(){ drawer.classList.add('on'); overlay.classList.add('on'); }
 function closeCart(){ drawer.classList.remove('on'); overlay.classList.remove('on'); }
 document.getElementById('cartOpen').onclick = openCart;
+document.getElementById('mbCartBtn').onclick = openCart;
 document.getElementById('cartClose').onclick = closeCart;
 overlay.onclick = closeCart;
 renderCart();
